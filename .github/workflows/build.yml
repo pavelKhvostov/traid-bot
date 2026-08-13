@@ -1,0 +1,52 @@
+name: Собрать APK
+
+# Запускается на push в любую ветку и вручную кнопкой Run workflow.
+# Готовый APK кладётся в артефакты запуска — скачивается из браузера,
+# ничего локально ставить не нужно.
+on:
+  push:            # любая ветка: проект живёт на своей, не на main
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          # явный список: иначе сборка зависит от того, что оказалось в образе раннера
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+
+      # gradle-version обязателен. Без него setup-gradle НИЧЕГО не ставит: он
+      # рассчитан на wrapper проекта, а wrapper-jar в репозитории нет намеренно
+      # (в проекте ноль бинарников). Взялся бы системный gradle из образа —
+      # версия не закреплена и меняется вместе с образом, а AGP 8.7.2 требует
+      # именно Gradle 8.9+ и падает под Gradle 9.
+      - name: Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+          validate-wrappers: false      # проверять нечего: wrapper-jar в репозитории нет
+
+      - name: Сборка
+        run: gradle assembleDebug --stacktrace
+
+      - name: Переименовать
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/debug/app-debug.apk out/intervals.apk
+
+      - name: Выложить APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: intervals-apk
+          path: out/intervals.apk
+          if-no-files-found: error

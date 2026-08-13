@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Интервалы</string>
+    <string name="interval_label">Интервал %1$d с</string>
+    <string name="sec_short">%1$dс</string>
+    <string name="sec_full">%1$d секунд</string>
+    <string name="prep_label">10 секунд на вход в позу</string>
+    <string name="tap_to_start">Коснитесь, чтобы начать</string>
+    <string name="get_ready">Приготовьтесь</string>
+    <string name="round_n">Круг %1$d</string>
+    <string name="stop">Стоп</string>
+    <string name="dial_desc">Запустить или остановить таймер</string>
+    <string name="channel_name">Практика</string>
+    <string name="channel_desc">Показывает текущий круг, пока идёт таймер</string>
+    <string name="notif_prep">Приготовьтесь</string>
+    <string name="notif_round">Круг %1$d</string>
+    <string name="notif_text">Сигнал каждые %1$d с</string>
+    <string name="alarm_muted">Громкость будильника на нуле — сигнала не будет</string>
+    <string name="no_notifications">Без уведомлений остановить можно только здесь</string>
+</resources>
